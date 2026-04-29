@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <!-- ══════════════════════════════════════════════════════
+       PASO 1: Setup de frameworks
+       - lang="es", viewport, metas SEO y Open Graph
+       - CDN Bootstrap 5.3.3 (NO @import en CSS local)
+       - CDN Tailwind Play (para laboratorio)
+       - Google Fonts (Share Tech Mono + Exo 2)
+       - Bootstrap Icons
+  ══════════════════════════════════════════════════════ -->
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Sistema de Detección de Intrusiones (IDS) — Monitoreo avanzado de seguridad en redes y endpoints en tiempo real."
+        />
+        <meta
+            name="keywords"
+            content="IDS, detección de intrusiones, ciberseguridad, seguridad de redes, SIEM, Snort, Suricata"
+        />
+        <meta
+            name="author"
+            content="Facultad de Ingeniería de Sistemas — UNCP"
+        />
+        <meta
+            property="og:title"
+            content="NetGuard IDS — Sistema de Detección de Intrusiones"
+        />
+        <meta
+            property="og:description"
+            content="Plataforma avanzada de detección y respuesta a intrusiones de red."
+        />
+        <meta property="og:type" content="website" />
+        <title>NetGuard IDS — Sistema de Detección de Intrusiones</title>
+
+        <!-- CDN Bootstrap 5.3.3 (preflight reset incluido) -->
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        />
+
+        <!-- CDN Tailwind Play (utility-first, para desarrollo/laboratorio) -->
+        <script src="https://cdn.tailwindcss.com"></script>
+
+        <!-- Google Fonts: Share Tech Mono (terminal) + Exo 2 (body) -->
+        <link
+            href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;800&display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- Bootstrap Icons -->
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        />
+
+        <!-- ── Hojas de estilo propias (orden importante) ─────── -->
+        <link rel="stylesheet" href="css/variables.css" />
+        <!-- tokens + reset + animaciones -->
+        <link rel="stylesheet" href="css/navbar.css" />
+        <!-- paso 2 -->
+        <link rel="stylesheet" href="css/hero.css" />
+        <!-- paso 3 -->
+        <link rel="stylesheet" href="css/cards.css" />
+        <!-- paso 4 -->
+        <link rel="stylesheet" href="css/forms.css" />
+        <!-- paso 5 -->
+        <link rel="stylesheet" href="css/footer.css" />
+    </head>
+    <body>
+        <!-- ══════════════════════════════════════════════════════
+        PASO 2: Navbar responsive
+        ══════════════════════════════════════════════════════ -->
+        <nav
+            class="navbar navbar-expand-lg navbar-custom shadow-lg py-3"
+            aria-label="Navegación principal"
+        >
+            <div class="container">
+                <a
+                    class="navbar-brand navbar-brand-text"
+                    href="#inicio"
+                    aria-label="NetGuard IDS — página de inicio"
+                >
+                    ⬡ NET<span>GUARD</span>
+                </a>
+
+                <span
+                    class="badge badge-live ms-2 me-auto py-1 px-2"
+                    aria-label="Sistema en vivo"
+                    >● LIVE</span
+                >
+
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navMenuIDS"
+                    aria-controls="navMenuIDS"
+                    aria-expanded="false"
+                    aria-label="Alternar menú de navegación"
+                >
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navMenuIDS">
+                    <ul class="navbar-nav ms-auto gap-1 align-items-lg-center">
+                        <li class="nav-item">
+                            <a
+                                class="nav-link nav-link-custom active"
+                                href="#inicio"
+                                aria-current="page"
+                                >Inicio</a
+                            >
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom" href="#modulos"
+                                >Módulos</a
+                            >
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom" href="#alertas"
+                                >Alertas</a
+                            >
+                        </li>
+                        <li class="nav-item">
+                            <a
+                                class="nav-link nav-link-custom"
+                                href="#configurar"
+                                >Configurar</a
+                            >
+                        </li>
+                        <li class="nav-item ms-lg-3">
+                            <a
+                                class="btn btn-ids btn-sm px-3"
+                                href="#configurar"
+                            >
+                                <i
+                                    class="bi bi-shield-lock-fill me-1"
+                                    aria-hidden="true"
+                                ></i>
+                                Conectar
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ══════════════════════════════════════════════════════
+       PASO 3: Hero section
+       Bootstrap: display-*, lead, d-flex, gap-*
+       Tailwind:  text-balance (text-wrap), max-w-3xl,
+                  bg-gradient-to-r (orbe vía CSS puro en hero.css)
+       Nota: conflictos de especificidad documentados en hero.css
+  ══════════════════════════════════════════════════════ -->
+        <section
+            class="hero-section"
+            id="inicio"
+            aria-labelledby="hero-heading"
+        >
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <!-- Columna de texto -->
+                    <div class="col-lg-6 d-flex flex-column gap-4">
+                        <p class="hero-eyebrow fade-up delay-1">
+                            <i
+                                class="bi bi-broadcast me-2"
+                                aria-hidden="true"
+                            ></i>
+                            Monitoreo en tiempo real
+                        </p>
+
+                        <h1
+                            id="hero-heading"
+                            class="hero-title display-2 fade-up delay-2"
+                        >
+                            Detecta.<br />
+                            <span class="accent-word">Analiza.</span><br />
+                            Neutraliza.
+                        </h1>
+
+                        <p class="hero-lead lead fade-up delay-3">
+                            NetGuard IDS inspecciona el tráfico de red con
+                            motores de firma y anomalías basadas en ML,
+                            proporcionando visibilidad total de tu superficie de
+                            ataque.
+                        </p>
+
+                        <!-- Stats pills -->
+                        <div
+                            class="d-flex flex-wrap gap-2 fade-up delay-4"
+                            aria-label="Estadísticas del sistema"
+                        >
+                            <span class="stat-pill">
+                                <i
+                                    class="bi bi-activity"
+                                    aria-hidden="true"
+                                ></i>
+                                99.97% uptime
+                            </span>
+                            <span class="stat-pill">
+                                <i
+                                    class="bi bi-lightning-fill"
+                                    aria-hidden="true"
+                                ></i>
+                                &lt;2ms latencia
+                            </span>
+                            <span class="stat-pill">
+                                <i
+                                    class="bi bi-shield-check"
+                                    aria-hidden="true"
+                                ></i>
+                                NIST SP 800-94
+                            </span>
+                        </div>
+
+                        <!-- CTAs -->
+                        <div class="d-flex flex-wrap gap-3 fade-up delay-5">
+                            <a href="#configurar" class="btn btn-ids">
+                                <i
+                                    class="bi bi-play-fill me-1"
+                                    aria-hidden="true"
+                                ></i>
+                                Iniciar monitoreo
+                            </a>
+                            <a
+                                href="#modulos"
+                                class="btn btn-outline-secondary text-light border-secondary"
+                            >
+                                Ver módulos
+                                <i
+                                    class="bi bi-arrow-right ms-1"
+                                    aria-hidden="true"
+                                ></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Terminal animado -->
+                    <div class="col-lg-6 fade-up delay-6">
+                        <div
+                            class="terminal-box"
+                            role="log"
+                            aria-label="Log del sistema IDS en tiempo real"
+                            aria-live="polite"
+                        >
+                            <div class="mt-3">
+                                <div class="terminal-line">
+                                    <span class="muted"
+                                        ># NetGuard IDS v4.2.1 —
+                                        iniciando...</span
+                                    >
+                                </div>
+                                <div class="terminal-line">
+                                    <span class="cmd">[ INIT ]</span>
+                                    Cargando firmas:
+                                    <span class="ok">32,847 reglas</span>
+                                </div>
+                                <div class="terminal-line">
+                                    <span class="cmd">[ INIT ]</span>
+                                    Motor ML:
+                                    <span class="ok">modelo activo</span>
+                                </div>
+                                <div class="terminal-line">
+                                    <span class="cmd">[ NET ]</span>
+                                    Interfaz eth0:
+                                    <span class="ok">192.168.1.0/24</span>
+                                </div>
+                                <div class="terminal-line">
+                                    <span class="cmd">[ NET ]</span>
+                                    Interfaz eth1:
+                                    <span class="ok">10.0.0.0/8</span>
+                                </div>
+                                <div class="terminal-line">
+                                    <span class="ok">[ OK ]</span>
+                                    Escuchando paquetes...
+                                    <span class="ok">ACTIVO</span>
+                                </div>
+                                <div class="divider"></div>
+                                <div class="terminal-line">
+                                    <span class="err">[ ALRT ]</span>
+                                    Port scan detectado:
+                                    <span class="cmd">203.0.113.42</span>
+                                </div>
+                                <div class="terminal-line">
+                                    <span class="err">[ ALRT ]</span>
+                                    Brute-force SSH:
+                                    <span class="cmd">198.51.100.7</span>
+                                </div>
+                                <div class="terminal-line">
+                                    <span class="ok">[ BLK ]</span>
+                                    IPs bloqueadas automáticamente ✓
+                                </div>
+                                <!-- Cursor parpadeante -->
+                                <div class="terminal-line">
+                                    <span class="muted">netguard&gt;</span>
+                                    <span
+                                        class="cursor"
+                                        aria-hidden="true"
+                                    ></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════
+       PASO 4: Grid de tarjetas
+       Bootstrap: row + col-md-4
+       Tailwind:  rounded-xl, shadow-lg, hover:scale-105
+                  (implementados en cards.css sin @media manual)
+       Restricción: breakpoints nativos de Bootstrap col-md-4.
+  ══════════════════════════════════════════════════════ -->
+        <section class="py-5" id="modulos" aria-labelledby="modulos-heading">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <p class="section-subtitle">Módulos del sistema</p>
+                    <h2 id="modulos-heading" class="section-title">
+                        Capacidades de
+                        <span style="color: var(--accent)">Detección</span>
+                    </h2>
+                </div>
+
+                <!-- Alertas recientes -->
+                <div class="mb-5" id="alertas">
+                    <h3
+                        class="fs-6 text-uppercase mb-3"
+                        style="
+                            color: var(--text-muted);
+                            font-family: var(--font-mono);
+                            letter-spacing: 2px;
+                        "
+                        id="alertas-heading"
+                    >
+                        <i
+                            class="bi bi-exclamation-triangle-fill text-danger me-2"
+                            aria-hidden="true"
+                        ></i>
+                        Alertas recientes
+                    </h3>
+
+                    <div role="list" aria-labelledby="alertas-heading">
+                        <div class="alert-row" role="listitem">
+                            <span class="dot-danger" aria-hidden="true">
+                                <i class="bi bi-circle-fill"></i>
+                            </span>
+                            <span>PORT_SCAN</span>
+                            <span class="ip">203.0.113.42 → 192.168.1.100</span>
+                            <span class="badge bg-danger">CRÍTICO</span>
+                            <span class="time">hace 2s</span>
+                        </div>
+
+                        <div
+                            class="alert-row"
+                            role="listitem"
+                            style="border-left-color: var(--warn)"
+                        >
+                            <span class="dot-warn" aria-hidden="true">
+                                <i class="bi bi-circle-fill"></i>
+                            </span>
+                            <span>SSH_BRUTE</span>
+                            <span class="ip">198.51.100.7 → 10.0.0.5:22</span>
+                            <span class="badge" style="background: var(--warn)"
+                                >ALTO</span
+                            >
+                            <span class="time">hace 8s</span>
+                        </div>
+
+                        <div
+                            class="alert-row"
+                            role="listitem"
+                            style="border-left-color: var(--accent2)"
+                        >
+                            <span
+                                style="color: var(--accent2)"
+                                aria-hidden="true"
+                            >
+                                <i class="bi bi-circle-fill"></i>
+                            </span>
+                            <span>DNS_TUNNEL</span>
+                            <span class="ip">172.16.0.33 → 8.8.8.8</span>
+                            <span
+                                class="badge"
+                                style="background: var(--accent2)"
+                                >MEDIO</span
+                            >
+                            <span class="time">hace 21s</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid de tarjetas Bootstrap col-md-4 -->
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <article class="ids-card p-4">
+                            <div class="card-accent-bar bar-green"></div>
+                            <div class="card-icon">
+                                <i class="bi bi-search" aria-hidden="true"></i>
+                            </div>
+                            <h3 class="card-title h5">Detección por Firmas</h3>
+                            <p class="card-text">
+                                Base de datos con más de 32,000 reglas
+                                Snort/Suricata actualizadas diariamente para
+                                identificar amenazas conocidas.
+                            </p>
+                            <span
+                                class="badge card-badge bg-success text-dark mt-2"
+                                >NIDS</span
+                            >
+                            <span
+                                class="badge card-badge bg-secondary ms-1 mt-2"
+                                >Snort 3.x</span
+                            >
+                        </article>
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="ids-card p-4">
+                            <div class="card-accent-bar bar-red"></div>
+                            <div
+                                class="card-icon"
+                                style="
+                                    background: rgba(244, 63, 94, 0.1);
+                                    color: var(--danger);
+                                "
+                            >
+                                <i
+                                    class="bi bi-graph-up-arrow"
+                                    aria-hidden="true"
+                                ></i>
+                            </div>
+                            <h3 class="card-title h5">
+                                Detección de Anomalías
+                            </h3>
+                            <p class="card-text">
+                                Motor ML con modelos LSTM e Isolation Forest
+                                para detectar comportamientos inusuales sin
+                                firmas previas.
+                            </p>
+                            <span class="badge card-badge bg-danger mt-2"
+                                >ML/AI</span
+                            >
+                            <span
+                                class="badge card-badge bg-secondary ms-1 mt-2"
+                                >Zero-day</span
+                            >
+                        </article>
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="ids-card p-4">
+                            <div class="card-accent-bar bar-blue"></div>
+                            <div
+                                class="card-icon"
+                                style="
+                                    background: rgba(14, 165, 233, 0.1);
+                                    color: var(--accent2);
+                                "
+                            >
+                                <i
+                                    class="bi bi-hdd-network"
+                                    aria-hidden="true"
+                                ></i>
+                            </div>
+                            <h3 class="card-title h5">
+                                Análisis de Protocolos
+                            </h3>
+                            <p class="card-text">
+                                Inspección profunda de paquetes (DPI) para
+                                HTTP/S, DNS, FTP, SSH y más de 50 protocolos de
+                                aplicación.
+                            </p>
+                            <span
+                                class="badge card-badge bg-info text-dark mt-2"
+                                >DPI</span
+                            >
+                            <span
+                                class="badge card-badge bg-secondary ms-1 mt-2"
+                                >Layer 7</span
+                            >
+                        </article>
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="ids-card p-4">
+                            <div class="card-accent-bar bar-warn"></div>
+                            <div
+                                class="card-icon"
+                                style="
+                                    background: rgba(251, 146, 60, 0.1);
+                                    color: var(--warn);
+                                "
+                            >
+                                <i
+                                    class="bi bi-shield-exclamation"
+                                    aria-hidden="true"
+                                ></i>
+                            </div>
+                            <h3 class="card-title h5">Respuesta Automática</h3>
+                            <p class="card-text">
+                                IPS inline que bloquea IPs maliciosas, resets de
+                                TCP y cuarentena de hosts en menos de 2 ms de
+                                latencia.
+                            </p>
+                            <span
+                                class="badge card-badge mt-2"
+                                style="background: var(--warn)"
+                                >IPS</span
+                            >
+                            <span
+                                class="badge card-badge bg-secondary ms-1 mt-2"
+                                >Automático</span
+                            >
+                        </article>
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="ids-card p-4">
+                            <div class="card-accent-bar bar-purple"></div>
+                            <div
+                                class="card-icon"
+                                style="
+                                    background: rgba(129, 140, 248, 0.1);
+                                    color: #818cf8;
+                                "
+                            >
+                                <i
+                                    class="bi bi-bar-chart-line"
+                                    aria-hidden="true"
+                                ></i>
+                            </div>
+                            <h3 class="card-title h5">Dashboard &amp; SIEM</h3>
+                            <p class="card-text">
+                                Correlación de eventos en tiempo real con
+                                integración Splunk, ELK Stack y exportación
+                                STIX/TAXII 2.1.
+                            </p>
+                            <span
+                                class="badge card-badge mt-2"
+                                style="background: #818cf8"
+                                >SIEM</span
+                            >
+                            <span
+                                class="badge card-badge bg-secondary ms-1 mt-2"
+                                >ELK</span
+                            >
+                        </article>
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="ids-card p-4">
+                            <div class="card-accent-bar bar-teal"></div>
+                            <div
+                                class="card-icon"
+                                style="
+                                    background: rgba(20, 184, 166, 0.1);
+                                    color: #14b8a6;
+                                "
+                            >
+                                <i
+                                    class="bi bi-file-earmark-text"
+                                    aria-hidden="true"
+                                ></i>
+                            </div>
+                            <h3 class="card-title h5">
+                                Reportes &amp; Forense
+                            </h3>
+                            <p class="card-text">
+                                Generación de informes PDF, capturas PCAP y
+                                cadena de custodia digital para auditorías de
+                                cumplimiento.
+                            </p>
+                            <span
+                                class="badge card-badge mt-2"
+                                style="background: #14b8a6; color: #050b14"
+                                >PCAP</span
+                            >
+                            <span
+                                class="badge card-badge bg-secondary ms-1 mt-2"
+                                >ISO 27001</span
+                            >
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════
+       PASO 5: Formulario con validación UI
+  ══════════════════════════════════════════════════════ -->
+        <section class="py-5" id="configurar" aria-labelledby="form-heading">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="form-section p-4 p-md-5">
+                            <p class="section-subtitle mb-1">
+                                Configuración de sensor
+                            </p>
+                            <h2 id="form-heading" class="section-title mb-1">
+                                Registrar
+                                <span style="color: var(--accent)"
+                                    >Nodo IDS</span
+                                >
+                            </h2>
+                            <p
+                                class="mb-4"
+                                style="
+                                    color: var(--text-muted);
+                                    font-size: 0.9rem;
+                                "
+                            >
+                                Completa los datos del sensor para integrarlo a
+                                la plataforma NetGuard.
+                            </p>
+
+                            <form
+                                id="idsForm"
+                                class="ids-form needs-validation"
+                                novalidate
+                                aria-label="Formulario de registro de nodo IDS"
+                            >
+                                <div class="row g-3">
+                                    <!-- Nombre del nodo -->
+                                    <div class="col-md-6">
+                                        <label
+                                            for="nodeName"
+                                            class="form-label"
+                                        >
+                                            Nombre del nodo
+                                            <span
+                                                aria-hidden="true"
+                                                style="color: var(--danger)"
+                                                >*</span
+                                            >
+                                        </label>
+                                        <input
+                                            type="text"
+                                            id="nodeName"
+                                            name="nodeName"
+                                            class="form-control"
+                                            placeholder="ej. sensor-dmz-01"
+                                            aria-describedby="nodeNameHelp nodeNameError"
+                                            required
+                                            minlength="3"
+                                            maxlength="30"
+                                            autocomplete="off"
+                                        />
+                                        <div
+                                            id="nodeNameHelp"
+                                            class="form-text"
+                                        >
+                                            3–30 caracteres alfanuméricos y
+                                            guiones.
+                                        </div>
+                                        <div
+                                            id="nodeNameError"
+                                            class="invalid-feedback"
+                                        >
+                                            <i
+                                                class="bi bi-x-circle me-1"
+                                                aria-hidden="true"
+                                            ></i>
+                                            Ingresa un nombre válido (mín. 3
+                                            caracteres).
+                                        </div>
+                                        <div class="valid-feedback">
+                                            <i
+                                                class="bi bi-check-circle me-1"
+                                                aria-hidden="true"
+                                            ></i>
+                                            ¡Nombre disponible!
+                                        </div>
+                                    </div>
+
+                                    <!-- IP del sensor -->
+                                    <div class="col-md-6">
+                                        <label
+                                            for="sensorIP"
+                                            class="form-label"
+                                        >
+                                            Dirección IP del sensor
+                                            <span
+                                                aria-hidden="true"
+                                                style="color: var(--danger)"
+                                                >*</span
+                                            >
+                                        </label>
+                                        <input
+                                            type="text"
+                                            id="sensorIP"
+                                            name="sensorIP"
+                                            class="form-control"
+                                            placeholder="192.168.1.100"
+                                            aria-describedby="sensorIPHelp sensorIPError"
+                                            required
+                                            pattern="^(\d{1,3}\.){3}\d{1,3}$"
+                                            autocomplete="off"
+                                        />
+                                        <div
+                                            id="sensorIPHelp"
+                                            class="form-text"
+                                        >
+                                            Formato IPv4 (ej. 10.0.0.5).
+                                        </div>
+                                        <div
+                                            id="sensorIPError"
+                                            class="invalid-feedback"
+                                        >
+                                            <i
+                                                class="bi bi-x-circle me-1"
+                                                aria-hidden="true"
+                                            ></i>
+                                            Formato IPv4 inválido.
+                                        </div>
+                                        <div class="valid-feedback">
+                                            <i
+                                                class="bi bi-check-circle me-1"
+                                                aria-hidden="true"
+                                            ></i>
+                                            IP correcta.
+                                        </div>
+                                    </div>
+
+                                    <!-- Interfaz de red -->
+                                    <div class="col-md-6">
+                                        <label
+                                            for="netInterface"
+                                            class="form-label"
+                                        >
+                                            Interfaz de red
+                                            <span
+                                                aria-hidden="true"
+                                                style="color: var(--danger)"
+                                                >*</span
+                                            >
+                                        </label>
+                                        <select
+                                            id="netInterface"
+                                            name="netInterface"
+                                            class="form-select"
+                                            aria-describedby="netInterfaceError"
+                                            required
+                                        >
+                                            <option value="" disabled selected>
+                                                Selecciona interfaz...
+                                            </option>
+                                            <option value="eth0">
+                                                eth0 — LAN principal
+                                            </option>
+                                            <option value="eth1">
+                                                eth1 — DMZ
+                                            </option>
+                                            <option value="eth2">
+                                                eth2 — WAN
+                                            </option>
+                                            <option value="wlan0">
+                                                wlan0 — Inalámbrico
+                                            </option>
+                                        </select>
+                                        <div
+                                            id="netInterfaceError"
+                                            class="invalid-feedback"
+                                        >
+                                            <i
+                                                class="bi bi-x-circle me-1"
+                                                aria-hidden="true"
+                                            ></i>
+                                            Selecciona una interfaz.
+                                        </div>
+                                        <div class="valid-feedback">
+                                            <i
+                                                class="bi bi-check-circle me-1"
+                                                aria-hidden="true"
+                                            ></i>
+                                            Interfaz seleccionada.
+                                        </div>
+                                    </div>
+
+                                    <!-- Modo de operación -->
+                                    <div class="col-md-6">
+                                        <label for="idsMode" class="form-label">
+                                            Modo de operación
+                                            <span
+                                                aria-hidden="true"
+                                                style="color: var(--danger)"
+                                                >*</span
+                                            >
+                                        </label>
+                                        <select
+                                            id="idsMode"
+                                            name="idsMode"
+                                            class="form-select"
+                                            aria-describedby="idsModeHelp"
+                                            required
+                                        >
+                                            <option value="" disabled selected>
+                                                Selecciona modo...
+                                            </option>
+                                            <option value="passive">
+                                                Pasivo (IDS — solo alerta)
+                                            </option>
+                                            <option value="inline">
+                                                Inline (IPS — bloquea)
+                                            </option>
+                                            <option value="hybrid">
+                                                Híbrido (IDS + IPS)
+                                            </option>
+                                        </select>
+                                        <div id="idsModeHelp" class="form-text">
+                                            Modo inline requiere permisos de
+                                            administrador.
+                                        </div>
+                                        <div class="invalid-feedback">
+                                            <i
+                                                class="bi bi-x-circle me-1"
+                                                aria-hidden="true"
+                                            ></i>
+                                            Selecciona un modo.
+                                        </div>
+                                        <div class="valid-feedback">
+                                            <i
+                                                class="bi bi-check-circle me-1"
+                                                aria-hidden="true"
+                                            ></i>
+                                            Modo configurado.
+                                        </div>
+                                    </div>
+
+                                    <!-- Email de alertas -->
+                                    <div class="col-12">
+                                        <label
+                                            for="alertEmail"
+                                            class="form-label"
+                                        >
+                                            Email para alertas críticas
+                                            <span
+                                                aria-hidden="true"
+                                                style="color: var(--danger)"
+                                                >*</span
+                                            >
+                                        </label>
+                                        <input
+                                            type="email"
+                                            id="alertEmail"
+                                            name="alertEmail"
+                                            class="form-control"
+                                            placeholder="soc@empresa.com"
+                                            aria-describedby="alertEmailHelp alertEmailError"
+                                            required
+                                            autocomplete="email"
+                                        />
+                                        <div
+                                            id="alertEmailHelp"
+                                            class="form-text"
+                                        >
+                                            Recibirás notificaciones cuando se
+                                            detecten amenazas críticas.
+                                        </div>
+                                        <div
+                                            id="alertEmailError"
+                                            class="invalid-feedback"
+                                        >
+                                            <i
+                                                class="bi bi-x-circle me-1"
+                                                aria-hidden="true"
+                                            ></i>
+                                            Ingresa un email válido.
+                                        </div>
+                                        <div class="valid-feedback">
+                                            <i
+                                                class="bi bi-check-circle me-1"
+                                                aria-hidden="true"
+                                            ></i>
+                                            Email correcto.
+                                        </div>
+                                    </div>
+
+                                    <!-- Notas del entorno -->
+                                    <div class="col-12">
+                                        <label
+                                            for="nodeNotes"
+                                            class="form-label"
+                                        >
+                                            Notas del entorno
+                                        </label>
+                                        <textarea
+                                            id="nodeNotes"
+                                            name="nodeNotes"
+                                            class="form-control"
+                                            rows="3"
+                                            placeholder="Describe el segmento de red, activos monitoreados, etc."
+                                            maxlength="300"
+                                            aria-describedby="nodeNotesCount"
+                                        ></textarea>
+                                        <div
+                                            id="nodeNotesCount"
+                                            class="form-text d-flex justify-content-end"
+                                        >
+                                            <span id="charCount">0</span>/300
+                                            caracteres
+                                        </div>
+                                    </div>
+
+                                    <!-- Aceptar términos -->
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input
+                                                type="checkbox"
+                                                id="acceptTerms"
+                                                name="acceptTerms"
+                                                class="form-check-input"
+                                                aria-describedby="acceptTermsError"
+                                                required
+                                            />
+                                            <label
+                                                for="acceptTerms"
+                                                class="form-check-label"
+                                            >
+                                                Confirmo que tengo autorización
+                                                para monitorear esta red y
+                                                acepto la
+                                                <a
+                                                    href="#"
+                                                    style="color: var(--accent)"
+                                                >
+                                                    Política de Uso Responsable </a
+                                                >.
+                                            </label>
+                                            <div
+                                                id="acceptTermsError"
+                                                class="invalid-feedback"
+                                            >
+                                                <i
+                                                    class="bi bi-x-circle me-1"
+                                                    aria-hidden="true"
+                                                ></i>
+                                                Debes confirmar la autorización.
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Botones -->
+                                    <div class="col-12 d-flex gap-3 mt-2">
+                                        <button
+                                            type="submit"
+                                            class="btn btn-ids"
+                                            id="submitBtn"
+                                        >
+                                            <i
+                                                class="bi bi-shield-plus me-2"
+                                                aria-hidden="true"
+                                            ></i>
+                                            Registrar nodo IDS
+                                        </button>
+                                        <button
+                                            type="reset"
+                                            class="btn btn-outline-secondary text-light border-secondary"
+                                        >
+                                            <i
+                                                class="bi bi-arrow-counterclockwise me-1"
+                                                aria-hidden="true"
+                                            ></i>
+                                            Limpiar
+                                        </button>
+                                    </div>
+
+                                    <!-- Mensaje de éxito (aria-live para lectores de pantalla) -->
+                                    <div class="col-12" id="successMsg" hidden>
+                                        <div
+                                            class="alert-ids-success d-flex align-items-center gap-2"
+                                            role="alert"
+                                            aria-live="polite"
+                                        >
+                                            <i
+                                                class="bi bi-check-circle-fill fs-5"
+                                                aria-hidden="true"
+                                            ></i>
+                                            <div>
+                                                <strong
+                                                    >¡Nodo registrado
+                                                    exitosamente!</strong
+                                                ><br />
+                                                <small
+                                                    style="
+                                                        color: var(
+                                                            --text-muted
+                                                        );
+                                                    "
+                                                >
+                                                    El sensor comenzará a
+                                                    monitorear en los próximos
+                                                    30 segundos.
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════════
+       Footer
+  ══════════════════════════════════════════════════ -->
+        <footer class="py-4 mt-3">
+            <div
+                class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3"
+            >
+                <div>
+                    <p class="footer-brand">⬡ NETGUARD IDS</p>
+                    <p>© 2025 — Facultad de Ingeniería de Sistemas, UNCP</p>
+                </div>
+                <div class="d-flex footer-tech">
+                    <span>
+                        <i class="bi bi-bootstrap me-1" aria-hidden="true"></i>
+                        Bootstrap 5.3.3
+                    </span>
+                    <span>
+                        <i class="bi bi-wind me-1" aria-hidden="true"></i>
+                        Tailwind CSS
+                    </span>
+                    <span>
+                        <i
+                            class="bi bi-shield-check me-1"
+                            aria-hidden="true"
+                        ></i>
+                        NIST SP 800-94
+                    </span>
+                </div>
+            </div>
+        </footer>
+
+        <!-- ── Bootstrap Bundle JS (Popper incluido — requerido para toggler) ── -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- ── Scripts propios (después de Bootstrap JS) ──────────── -->
+        <script src="js/terminal.js"></script>
+        <!-- animación terminal hero -->
+        <script src="js/forms.js"></script>
+        <!-- validación formulario    -->
+    </body>
+</html>

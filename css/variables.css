@@ -1,0 +1,90 @@
+/* ============================================================
+   variables.css
+   PASO 1 — Setup de frameworks
+   Define tokens de diseño globales (colores, tipografías)
+   y efectos de fondo animados (grid + scanlines).
+   ============================================================ */
+
+/* ── Design tokens ─────────────────────────────────────────── */
+:root {
+  --bg-base:    #050b14;
+  --bg-card:    #0a1628;
+  --bg-glass:   rgba(10, 22, 40, 0.85);
+  --accent:     #00f5c4;
+  --accent2:    #0ea5e9;
+  --danger:     #f43f5e;
+  --warn:       #fb923c;
+  --text-main:  #e2f0ff;
+  --text-muted: #64748b;
+  --font-mono:  'Share Tech Mono', monospace;
+  --font-body:  'Exo 2', sans-serif;
+}
+
+/* ── Reset mínimo ───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-base);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* ── Grid de fondo animado (efecto matrix) ──────────────────── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(0,245,196,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,196,.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: gridScroll 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes gridScroll {
+  from { background-position: 0 0; }
+  to   { background-position: 0 40px; }
+}
+
+/* ── Scanline overlay (efecto CRT) ─────────────────────────── */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 1;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent, transparent 2px,
+    rgba(0,0,0,.15) 2px, rgba(0,0,0,.15) 4px
+  );
+  pointer-events: none;
+}
+
+/* ── Utilidad: secciones sobre el fondo ─────────────────────── */
+section { position: relative; z-index: 2; }
+
+/* ── Divisor decorativo ─────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,245,196,.3), transparent);
+  margin: 1rem 0;
+}
+
+/* ── Animaciones de entrada (fade-up) ───────────────────────── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeUp .6s ease forwards;
+}
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.delay-1 { animation-delay: .10s; }
+.delay-2 { animation-delay: .22s; }
+.delay-3 { animation-delay: .34s; }
+.delay-4 { animation-delay: .46s; }
+.delay-5 { animation-delay: .58s; }
+.delay-6 { animation-delay: .70s; }
+
+/* ── Blink genérico ────────────────────────────────────────── */
+@keyframes blink { 50% { opacity: 0; } }
